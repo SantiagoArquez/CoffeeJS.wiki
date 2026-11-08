@@ -27,6 +27,19 @@ El resultado será un producto personalizado cuyo valor total será de $6.500.
 - AdicionJarabe: decorador de jarabe.
 - AdicionLeche: decorador de leche adicional.}
 
+### Alternativa considerada:
+
+Crear subclases para cada combinación de productos y complementos.
+
+### Razón para descartarla:
+
+Esta alternativa generaría una cantidad excesiva de clases y dificultaría la incorporación de nuevos ingredientes o combinaciones.
+
+### Consecuencias del patrón:
+
+Como ventaja, permite agregar complementos de forma flexible y combinar diferentes opciones sin modificar los productos originales.
+Como desventaja, aumenta la cantidad de objetos y puede hacer que la estructura interna sea más compleja de comprender y depurar.
+
 ### Relación con SOLID:
 
 Se relaciona principalmente con el principio Open/Closed, porque permite extender las funcionalidades de un producto sin modificar su implementación original. También favorece el Single Responsibility Principle, debido a que cada decorador tiene una responsabilidad específica.
@@ -62,6 +75,19 @@ Al finalizar, el sistema construirá el combo y calculará su precio total.
 - ComboPersonalizadoBuilder: implementación de la construcción del combo.
 - DirectorCombo: encargado de coordinar el proceso de construcción.
 
+###  Alternativa considerada:
+
+Utilizar un constructor tradicional con todos los parámetros necesarios para crear un combo.
+
+### Razón para descartarla:
+
+A medida que se agreguen nuevas opciones, el constructor podría tener demasiados parámetros, lo que dificultaría su utilización y mantenimiento.
+
+### Consecuencias del patrón:
+
+Como ventaja, permite construir combos de manera organizada y facilita agregar nuevas opciones sin modificar el proceso completo.
+Como desventaja, requiere crear clases adicionales y puede resultar innecesario para objetos con pocos atributos.
+
 ### Relación con SOLID:
 
 Se relaciona con el Single Responsibility Principle, porque separa la construcción del combo de su representación final. También favorece el Open/Closed Principle al facilitar la incorporación de nuevas formas de construir combos.
@@ -92,6 +118,19 @@ Cuando cocina cambia el estado de un pedido de "En preparación" a "Listo", el s
 - NotificacionCocina: observador del área de cocina.
 - NotificacionCaja: observador del área de caja.
 - NotificacionMesero: observador del área de meseros.
+
+### Alternativa considerada:
+
+Realizar llamadas directas desde la clase Pedido hacia cada uno de los módulos que necesitan recibir notificaciones.
+
+### Razón para descartarla:
+
+Esta alternativa generaría dependencias directas entre los módulos y obligaría a modificar la clase Pedido cada vez que se agregue un nuevo destinatario.
+
+### Consecuencias del patrón:
+
+Como ventaja, permite incorporar nuevos observadores sin modificar la lógica principal del pedido y facilita la comunicación entre los módulos.
+Como desventaja, puede generar una cantidad considerable de notificaciones si no se administra correctamente la suscripción de los observadores.
 
 ### Relación con SOLID:
 
@@ -128,6 +167,19 @@ Cada estrategia calcula el descuento correspondiente y permite obtener el valor 
 - PromocionPorDia: estrategia de promoción por día.
 - PromocionPorProducto: estrategia de promoción por producto.
 - CalculadoraPromociones: clase encargada de utilizar las estrategias disponibles.
+
+### Alternativa considerada:
+
+Implementar todas las promociones mediante condicionales dentro de una sola clase.
+
+### Razón para descartarla:
+
+Esto generaría una clase difícil de mantener, debido a que cada nueva promoción requeriría modificar las condiciones existentes.
+
+### Consecuencias del patrón:
+
+Como ventaja, permite incorporar nuevas promociones de manera independiente y facilita modificar las reglas comerciales de la cafetería.
+Como desventaja, requiere crear diferentes clases para cada estrategia, lo que puede aumentar la cantidad de componentes del sistema.
 
 ### Relación con SOLID:
 
