@@ -1,3 +1,5 @@
+Profe todas las imágenes se pueden agrandar dando click a la imagen y agrandando con el control
+
 # Casos de uso
 
 [![Casos de uso](https://github.com/user-attachments/assets/5f94cbd1-f2cd-4b1b-899c-30587fcea963)](https://github.com/user-attachments/assets/5f94cbd1-f2cd-4b1b-899c-30587fcea963)
